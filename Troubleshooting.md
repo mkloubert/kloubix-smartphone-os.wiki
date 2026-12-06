@@ -17,6 +17,10 @@ Back to [Home](Home).
 | Screen stays black instead of unl0kr | Wait a few seconds: unl0kr starts when the display driver is ready. If it stays black, unlock from the Mac with `./fp5 unlock` |
 | Mac sees no USB device from the phone in the initramfs | The DSP firmware may be in the initramfs. On the phone: `sudo lsinitramfs /boot/initrd.img-* \| grep fairphone5` must show nothing (hook `fp5-no-dsp-firmware`) |
 | `./fp5 ssh`: `Network is unreachable` right after the unlock | The system is still starting. Wait about one minute |
-| No on-screen keyboard on the console | Use SSH over USB or a USB-C or Bluetooth keyboard |
+| No on-screen keyboard on the console | Use SSH over USB or a Bluetooth keyboard (USB keyboards on the phone do not work: the port is USB device only) |
+| Phosh is very slow, many `kickoff timeout` lines in `sudo journalctl -k` | Kernel 6.12. Move to 6.18 (see the guide, section 8) |
+| No USB with kernel 6.18 (Mac sees nothing, `/sys/class/udc/*/state` is `not attached`) | `dr_mode` in the DTB is not `peripheral`. Unlock on the screen and log in over Wi-Fi (`fp5-ssh-wlan on` must be set) or on the console. Run `sudo fp5-dtb-usb`, then `sudo /etc/kernel/postinst.d/zz-qcom-bootimg $(uname -r)`, then restart |
+| USB stops working some minutes after boot with kernel 6.18 (`dmesg` shows `remote wakeup not configured`, `/sys/class/udc/*/state` stays `default`) | Known problem, cause not found yet. Log in over Wi-Fi and run: `echo a600000.usb \| sudo tee /sys/bus/platform/drivers/dwc3-qcom/unbind`, wait 2 s, `echo a600000.usb \| sudo tee /sys/bus/platform/drivers/dwc3-qcom/bind`, then `echo a600000.usb \| sudo tee /sys/kernel/config/usb_gadget/g1/UDC` |
+| No touch or no USB at the unlock screen with kernel 6.18 | The module list `fp5-usb-touch` is missing in the initramfs. Copy the new `device/` files to the phone (guide, section 8, "Move a phone from kernel 6.12 to 6.18", steps 1 and 2), then `sudo update-initramfs -u` |
 | Wrong screen scale in Phosh | Find the output name (`wlr-randr` is not installed by default: `sudo apt install wlr-randr`; or use `journalctl -b -u phosh`). If not `DSI-1`, change `phoc.ini` |
 | Ctrl-C during build | First press stops cleanly, second kills hard |

@@ -36,7 +36,7 @@ Enter fastboot mode: switch the phone off, then hold power + volume down. In the
 As long as the phone reaches fastboot mode (power + volume down), you can re-flash. Run `./fp5 flash --boot-only <prefix>.boot.img` or the full `./fp5 flash <prefix>`.
 
 - The `.boot.img` for `--boot-only` must come from the same build as the flashed rootfs. Its initramfs knows the LUKS UUID of that build. A boot image of another build cannot open the encrypted data.
-- After kernel updates on the phone, this boot image may be older than the kernel modules on the phone. Then some drivers (for example Wi-Fi) may not load. Use it only to start the phone, then reinstall the kernel package (for example `sudo apt install --reinstall linux-image-6.12-sc7280`) so the Mobian hook writes a matching boot partition (not yet tested on the device).
+- After kernel updates on the phone, this boot image may be older than the kernel modules on the phone. Then some drivers (for example Wi-Fi) may not load. Use it only to start the phone, then reinstall the kernel package (for example `sudo apt install --reinstall linux-image-6.18-sc7280`) so the Mobian hook writes a matching boot partition (not yet tested on the device).
 
 ## A/B slots
 

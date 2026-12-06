@@ -9,7 +9,7 @@ Copy `config/fp5.conf.example` to `fp5.conf` in the project folder. Use another 
 | `FP5_USER` | none (required) | User name on the phone (UID 1000). Lower-case letters, digits, `_`, `-`. Not `root` |
 | `FP5_SSH_PUBKEY_FILE` | `~/.ssh/id_ed25519.pub` | Public SSH key (the `.pub` file). The file must exist. A private key is refused |
 | `FP5_HOSTNAME` | `fp5` | Host name of the phone |
-| `FP5_KERNEL` | `6.12` | Kernel: `6.12`, `6.18` or `7.3` |
+| `FP5_KERNEL` | `6.18` | Kernel: `6.18` (from Mobian staging), `6.12` (very slow screen) or `7.3` (not tested). Only this one kernel is installed |
 | `FP5_IMAGE_SIZE` | `6G` | Size of the image |
 | `FP5_LOCALE` | `de_DE.UTF-8` | System language |
 | `FP5_TIMEZONE` | `Europe/Berlin` | Time zone |
